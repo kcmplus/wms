@@ -11,6 +11,7 @@ class AppServiceProvider extends ServiceProvider
 {
     public function boot(): void
     {
+        Gate::define('manage-master', fn (User $user) => $user->active && $user->is_admin);
         Gate::define('manage-staff', fn (User $user) => $user->active && $user->is_admin);
         foreach (['warehouse-operate' => 'can_operate', 'warehouse-approve' => 'can_approve'] as $ability => $flag) {
             Gate::define($ability, function (User $user, int $warehouse, int $owner) use ($flag) {

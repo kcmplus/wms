@@ -8,6 +8,6 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        // 仓库与货主资料将在基础资料模块接入。
+        // 本地联调样例通过 PrototypeMasterDataSeeder 单独加载。
     }
 }

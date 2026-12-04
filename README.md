@@ -30,6 +30,24 @@ docker compose --env-file backend/.env up -d
 
 新增后台页面放在 [业务页面目录](./frontend/apps/web-antd/src/views/wms)，并在[业务路由](./frontend/apps/web-antd/src/router/routes/modules/wms.ts)登记菜单和所需角色。接口访问由 Laravel 校验。上游框架包在 `frontend/packages/`，构建配置在 `frontend/internal/`，保留[上游 MIT 许可证](./frontend/LICENSE)。PDA 在同一个 pnpm 工作区单独构建。
 
+## 基础资料
+
+管理员登录电脑后台后，从 **基础资料** 进入仓库、库区、货位、商品或货主管理。点击列表中的编码查看详情，点击“编辑”修改档案。
+
+- 建仓时可以先留空暂存库位。建立本仓的库区和暂存货位，指定收货或出库用途，再回仓库档案设置两个默认货位。
+- 先建货主，再在该货主下建商品。5 kg 袋装大米可以用 `BAG` 作为基本单位，主条码保留前导零。同一条码可以出现在不同货主下，同一货主下的有效条码须唯一。
+- 收发暂存位、持有库存或关联未完成作业的档案在停用时会提示原因。仓库与货主的服务关系继续在“授权范围”登记。
+
+### 原型联调数据
+
+在本地开发库执行以下命令，补齐青禾原型的仓库、货主、库区、货位和商品样例。脚本按业务编码复用已有档案，可重复运行。
+
+```sh
+docker compose --env-file backend/.env exec api php artisan db:seed --class=PrototypeMasterDataSeeder
+```
+
+在“商品管理”按货主 `QHSU` 查询条码 `6928848100101` 和 `6928848000101`，分别对应 `A001`（EA）和 `QHSU-RICE-5KG`（BAG）。广州仓用 `STAGE-IN-01`、`STAGE-OUT-01` 测试收发暂存位。测试工作范围为广州仓的青穗、河谷龙及华中仓的青禾自营。库存和业务单据由后续作业产生。
+
 ## 后台账号及授权
 
 新环境迁移后，用终端创建首个系统管理员，按提示输入密码。

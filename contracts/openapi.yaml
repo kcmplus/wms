@@ -128,7 +128,76 @@ paths:
       responses:
         '204': {description: 货主仓已关联}
         '409': {description: 现有档案与输入冲突或已停用}
+  /api/v1/master/{kind}/schema:
+    parameters: [{$ref: '#/components/parameters/masterKind'}]
+    get:
+      operationId: getMasterSchema
+      security: [{staffSession: []}]
+      responses:
+        '200': {description: 返回字段、中文标签、校验规则、筛选项及关联档案选项}
+        '403': {description: 仅系统管理员可访问}
+  /api/v1/master/{kind}:
+    parameters: [{$ref: '#/components/parameters/masterKind'}]
+    get:
+      operationId: listMasterRecords
+      security: [{staffSession: []}]
+      parameters:
+        - {name: page, in: query, schema: {type: integer, minimum: 1}}
+        - {name: per_page, in: query, schema: {type: integer, minimum: 1, maximum: 100}}
+      description: 支持 schema.filters 中的查询字段。active 取 0 或 1；商品条码精确匹配，商品编码及名称支持模糊查询。
+      responses:
+        '200': {description: Laravel 分页结果，data 包含档案详情和 revision，total 为符合条件的总数}
+    post:
+      operationId: createMasterRecord
+      security: [{staffSession: []}]
+      requestBody: {$ref: '#/components/requestBodies/masterFields'}
+      responses:
+        '201': {description: 返回新建档案 id}
+        '409': {description: 归属范围内编码或条码冲突}
+        '422': {description: 字段或关联关系无效}
+  /api/v1/master/{kind}/{id}:
+    parameters: [{$ref: '#/components/parameters/masterKind'}, {$ref: '#/components/parameters/masterId'}]
+    put:
+      operationId: updateMasterRecord
+      security: [{staffSession: []}]
+      requestBody: {$ref: '#/components/requestBodies/masterFields'}
+      responses:
+        '200': {description: 返回已保存档案 id}
+        '409': {description: 版本过期、编码冲突或业务引用阻止变更}
+        '422': {description: 归属、编码或其他字段无效}
+  /api/v1/master/{kind}/{id}/status:
+    parameters: [{$ref: '#/components/parameters/masterKind'}, {$ref: '#/components/parameters/masterId'}]
+    patch:
+      operationId: changeMasterStatus
+      security: [{staffSession: []}]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [active, revision]
+              properties: {active: {type: boolean}, revision: {type: integer, minimum: 1}}
+      responses:
+        '204': {description: 状态已保存}
+        '409': {description: 有业务引用、上级停用或版本过期}
 components:
+  parameters:
+    masterKind:
+      name: kind
+      in: path
+      required: true
+      schema: {type: string, enum: [warehouses, customers, zones, locations, skus]}
+    masterId: {name: id, in: path, required: true, schema: {type: integer, minimum: 1}}
+  requestBodies:
+    masterFields:
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            description: 按该类型 schema.fields 提交表单。编辑须带当前 revision；编码、所属仓库、库区、货主及基本单位建档后固定。
+            additionalProperties: true
   securitySchemes:
     staffSession:
       type: apiKey

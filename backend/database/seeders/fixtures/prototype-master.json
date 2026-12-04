@@ -1,0 +1,387 @@
+{
+  "warehouses": [
+    {
+      "code": "CN-CS-01",
+      "name": "华中原粮收储仓",
+      "timezone": "Asia/Shanghai",
+      "currency": "CNY",
+      "unit_system": "metric",
+      "default_receiving_mode": "container",
+      "country": "其他",
+      "region": "湖南省",
+      "city": "岳阳市",
+      "district": "君山区",
+      "address": "河湾收储基地 1 号仓房",
+      "postal_code": "414000"
+    },
+    {
+      "code": "CN-GZ-01",
+      "name": "华南成品配送仓",
+      "timezone": "Asia/Shanghai",
+      "currency": "CNY",
+      "unit_system": "metric",
+      "default_receiving_mode": "container",
+      "country": "其他",
+      "region": "广东省",
+      "city": "广州市",
+      "district": "白云区",
+      "address": "江高镇粮食物流园 3 号库",
+      "postal_code": "510000"
+    }
+  ],
+  "owners": [
+    {
+      "code": "OWNER-SELF",
+      "name": "青禾集团自营",
+      "owner_type": "internal",
+      "active": true,
+      "country": "其他",
+      "city": "广州市",
+      "address": "青禾粮油集团有限公司总部"
+    },
+    {
+      "code": "QHSU",
+      "name": "青穗品牌",
+      "owner_type": "external",
+      "active": true,
+      "country": "其他",
+      "city": "广州市",
+      "address": "华南营销中心"
+    },
+    {
+      "code": "JHLG",
+      "name": "河谷龙品牌",
+      "owner_type": "external",
+      "active": true,
+      "country": "其他",
+      "city": "岳阳市",
+      "address": "河湾精米厂成品库"
+    },
+    {
+      "code": "RSRV",
+      "name": "储备粮监管专户",
+      "owner_type": "external",
+      "active": false,
+      "country": "其他"
+    }
+  ],
+  "zones": [
+    {
+      "warehouse": "CN-GZ-01",
+      "code": "Z-STORE",
+      "name": "存储区 A",
+      "zone_type": "storage",
+      "active": true,
+      "mix_sku": true,
+      "mix_lot": false,
+      "mix_quality": false,
+      "allow_battery": false
+    },
+    {
+      "warehouse": "CN-GZ-01",
+      "code": "Z-PICK",
+      "name": "拣货区 B",
+      "zone_type": "picking",
+      "active": true,
+      "mix_sku": false,
+      "mix_lot": false,
+      "mix_quality": false,
+      "allow_battery": false
+    },
+    {
+      "warehouse": "CN-GZ-01",
+      "code": "Z-STAGE",
+      "name": "收货暂存",
+      "zone_type": "staging",
+      "active": true,
+      "mix_sku": true,
+      "mix_lot": false,
+      "mix_quality": false,
+      "allow_battery": false
+    },
+    {
+      "warehouse": "CN-GZ-01",
+      "code": "Z-DEFECT",
+      "name": "不良品隔离区",
+      "zone_type": "defective",
+      "active": true,
+      "mix_sku": true,
+      "mix_lot": false,
+      "mix_quality": false,
+      "allow_battery": false
+    },
+    {
+      "warehouse": "CN-GZ-01",
+      "code": "Z-OFF",
+      "name": "已停用样例",
+      "zone_type": "storage",
+      "active": false,
+      "mix_sku": true,
+      "mix_lot": false,
+      "mix_quality": false,
+      "allow_battery": false
+    },
+    {
+      "warehouse": "CN-GZ-01",
+      "code": "Z-BATTERY",
+      "name": "恒温米砖专区",
+      "zone_type": "storage",
+      "active": true,
+      "mix_sku": false,
+      "mix_lot": false,
+      "mix_quality": false,
+      "allow_battery": true
+    },
+    {
+      "warehouse": "CN-CS-01",
+      "code": "Z-NJ-PICK",
+      "name": "原粮拣货区",
+      "zone_type": "picking",
+      "active": true,
+      "mix_sku": false,
+      "mix_lot": false,
+      "mix_quality": false,
+      "allow_battery": false
+    },
+    {
+      "warehouse": "CN-CS-01",
+      "code": "Z-NJ-STORE",
+      "name": "原粮散存区",
+      "zone_type": "storage",
+      "active": true,
+      "mix_sku": true,
+      "mix_lot": false,
+      "mix_quality": false,
+      "allow_battery": false
+    }
+  ],
+  "locations": [
+    {
+      "warehouse": "CN-GZ-01",
+      "zone": "Z-PICK",
+      "code": "P-B-01",
+      "location_type": "picking",
+      "purpose": "storage",
+      "active": true,
+      "fit_small": true,
+      "fit_large": false,
+      "fit_irregular": false,
+      "lot_policy": "inherit"
+    },
+    {
+      "warehouse": "CN-GZ-01",
+      "zone": "Z-PICK",
+      "code": "P-B-02",
+      "location_type": "picking",
+      "purpose": "storage",
+      "active": true,
+      "fit_small": true,
+      "fit_large": false,
+      "fit_irregular": false,
+      "lot_policy": "inherit"
+    },
+    {
+      "warehouse": "CN-GZ-01",
+      "zone": "Z-PICK",
+      "code": "P-B-OFF",
+      "location_type": "picking",
+      "purpose": "storage",
+      "active": false,
+      "fit_small": false,
+      "fit_large": false,
+      "fit_irregular": false,
+      "lot_policy": "inherit"
+    },
+    {
+      "warehouse": "CN-GZ-01",
+      "zone": "Z-STORE",
+      "code": "S-A-01",
+      "location_type": "storage",
+      "purpose": "storage",
+      "active": true,
+      "fit_small": false,
+      "fit_large": true,
+      "fit_irregular": false,
+      "lot_policy": "inherit"
+    },
+    {
+      "warehouse": "CN-GZ-01",
+      "zone": "Z-STORE",
+      "code": "S-A-02",
+      "location_type": "storage",
+      "purpose": "storage",
+      "active": true,
+      "fit_small": false,
+      "fit_large": false,
+      "fit_irregular": false,
+      "lot_policy": "inherit"
+    },
+    {
+      "warehouse": "CN-GZ-01",
+      "zone": "Z-DEFECT",
+      "code": "D-01-01",
+      "location_type": "defective",
+      "purpose": "storage",
+      "active": true,
+      "fit_small": false,
+      "fit_large": false,
+      "fit_irregular": false,
+      "lot_policy": "inherit"
+    },
+    {
+      "warehouse": "CN-GZ-01",
+      "zone": "Z-STAGE",
+      "code": "STAGE-IN-01",
+      "location_type": "staging",
+      "purpose": "receiving"
+    },
+    {
+      "warehouse": "CN-GZ-01",
+      "zone": "Z-STAGE",
+      "code": "STAGE-OUT-01",
+      "location_type": "staging",
+      "purpose": "shipping"
+    }
+  ],
+  "skus": [
+    {
+      "owner": "QHSU",
+      "sku_code": "A001",
+      "name": "青穗五常大米 5kg",
+      "base_unit_code": "EA",
+      "barcode": "6928848100101",
+      "product_form": "small",
+      "lot_tracked": true,
+      "expiry_tracked": true,
+      "sn_tracked": false,
+      "has_battery": false,
+      "shelf_life_days": "365",
+      "near_expiry_days": "90",
+      "english_name": "Qingsui Wuchang Rice 5kg",
+      "specification": "5kg/袋，72袋/托",
+      "gross_weight": "5.05",
+      "length_cm": "40",
+      "width_cm": "26",
+      "height_cm": "8"
+    },
+    {
+      "owner": "QHSU",
+      "sku_code": "QHSU-RICE-5KG",
+      "name": "青穗五常大米 5kg（袋装）",
+      "base_unit_code": "BAG",
+      "barcode": "6928848000101",
+      "product_form": "small",
+      "lot_tracked": false,
+      "expiry_tracked": false,
+      "sn_tracked": false,
+      "has_battery": false,
+      "english_name": "Qingsui Wuchang Rice 5kg bag",
+      "specification": "5kg/袋，72 袋/托",
+      "gross_weight": "5.05",
+      "length_cm": "40",
+      "width_cm": "26",
+      "height_cm": "8"
+    },
+    {
+      "owner": "QHSU",
+      "sku_code": "QHSU-GIFT-SN",
+      "name": "青穗精品礼盒装（一物一码追溯）",
+      "base_unit_code": "EA",
+      "barcode": "6928848000301",
+      "product_form": "small",
+      "lot_tracked": false,
+      "expiry_tracked": false,
+      "sn_tracked": true,
+      "has_battery": false,
+      "specification": "2.5kg 礼盒",
+      "gross_weight": "2.8",
+      "length_cm": "35",
+      "width_cm": "22",
+      "height_cm": "12"
+    },
+    {
+      "owner": "QHSU",
+      "sku_code": "QHSU-RICE-25KG",
+      "name": "河谷龙胚芽米 25kg（散装编织袋）",
+      "base_unit_code": "BAG",
+      "barcode": "6928848000401",
+      "product_form": "large",
+      "lot_tracked": false,
+      "expiry_tracked": false,
+      "sn_tracked": false,
+      "has_battery": false,
+      "english_name": "Germ rice 25kg woven sack",
+      "specification": "25kg/袋",
+      "gross_weight": "25.2",
+      "length_cm": "90",
+      "width_cm": "50",
+      "height_cm": "18"
+    },
+    {
+      "owner": "JHLG",
+      "sku_code": "JHLG-RICE-5KG",
+      "name": "河谷龙东北珍珠米 5kg（袋装）",
+      "base_unit_code": "BAG",
+      "barcode": "6928848000102",
+      "product_form": "small",
+      "lot_tracked": false,
+      "expiry_tracked": false,
+      "sn_tracked": false,
+      "has_battery": false,
+      "specification": "5kg/袋，同条码规则不同货主"
+    },
+    {
+      "owner": "OWNER-SELF",
+      "sku_code": "OWNER-SELF-001",
+      "name": "青禾集团应急包 5kg",
+      "base_unit_code": "EA",
+      "barcode": "6931490922143",
+      "product_form": "small",
+      "lot_tracked": false,
+      "expiry_tracked": false,
+      "sn_tracked": false,
+      "has_battery": false,
+      "gross_weight": "1.5",
+      "length_cm": "57",
+      "width_cm": "7",
+      "height_cm": "26"
+    },
+    {
+      "owner": "QHSU",
+      "sku_code": "QHSU-SACK-ODD",
+      "name": "异形编织袋垛型样（非标准长宽高）",
+      "base_unit_code": "BAG",
+      "barcode": "6928848000501",
+      "product_form": "irregular",
+      "lot_tracked": false,
+      "expiry_tracked": false,
+      "sn_tracked": false,
+      "has_battery": false,
+      "english_name": "Irregular sack stack sample",
+      "gross_weight": "18.6",
+      "length_cm": "72",
+      "width_cm": "48",
+      "height_cm": "22"
+    }
+  ],
+  "staging": {
+    "CN-GZ-01": {
+      "receiving": "STAGE-IN-01",
+      "shipping": "STAGE-OUT-01"
+    }
+  },
+  "workspaces": [
+    [
+      "CN-GZ-01",
+      "QHSU"
+    ],
+    [
+      "CN-GZ-01",
+      "JHLG"
+    ],
+    [
+      "CN-CS-01",
+      "OWNER-SELF"
+    ]
+  ]
+}
