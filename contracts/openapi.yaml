@@ -1,0 +1,163 @@
+openapi: 3.1.0
+info:
+  title: 青禾 WMS
+  version: 0.1.0
+paths:
+  /api/v1/status:
+    get:
+      operationId: getStaffStatus
+      summary: 后台与 PDA 检测内部接口连通性
+      responses:
+        '200':
+          description: 内部接口已响应
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/Status'
+                  - properties:
+                      surface: { const: staff }
+  /integration/v1/status:
+    get:
+      operationId: getIntegrationStatus
+      summary: 检测上游对接入口连通性
+      responses:
+        '200':
+          description: 对接接口已响应
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/Status'
+                  - properties:
+                      surface: { const: integration }
+  /api/v1/login:
+    post:
+      operationId: staffLogin
+      summary: 邮箱密码登录并轮换会话
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, password]
+              properties:
+                email: {type: string, format: email}
+                password: {type: string, format: password}
+      responses:
+        '204': {description: 登录成功}
+        '401': {description: 凭证无效或账号停用}
+        '429': {description: 请求频率过高}
+  /api/v1/session:
+    get:
+      operationId: staffSession
+      security: [{staffSession: []}]
+      responses:
+        '200': {description: 当前人员及有效货主仓、岗位、作业和审批权限}
+        '401': {description: 请重新登录}
+  /api/v1/logout:
+    post:
+      operationId: staffLogout
+      security: [{staffSession: []}]
+      responses:
+        '204': {description: 会话已失效}
+  /api/v1/warehouses/{warehouse}/owners/{owner}/workspace:
+    parameters:
+      - {name: warehouse, in: path, required: true, schema: {type: integer}}
+      - {name: owner, in: path, required: true, schema: {type: integer}}
+    get:
+      operationId: getAuthorizedWorkspace
+      security: [{staffSession: []}]
+      responses:
+        '200': {description: 当前账号在指定货主仓的有效权限}
+        '403': {description: 超出授权范围或货主仓停用}
+  /api/v1/accounts:
+    get:
+      operationId: listStaffAccounts
+      security: [{staffSession: []}]
+      responses:
+        '200': {description: 管理员查看账号及授权}
+        '403': {description: 仅系统管理员可访问}
+    post:
+      operationId: createStaffAccount
+      security: [{staffSession: []}]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/AccountForm'
+                - required: [password]
+      responses:
+        '201': {description: 已创建账号}
+  /api/v1/accounts/{id}:
+    parameters:
+      - {name: id, in: path, required: true, schema: {type: integer}}
+    put:
+      operationId: updateStaffAccount
+      security: [{staffSession: []}]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/AccountForm'
+                - required: [access_revision]
+      responses:
+        '200': {description: 账号和授权已保存}
+        '409': {description: 修改版本已过期}
+  /api/v1/scope-pairs:
+    post:
+      operationId: registerScopePair
+      security: [{staffSession: []}]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [owner_code, owner_name, warehouse_code, warehouse_name]
+              properties:
+                owner_code: {type: string}
+                owner_name: {type: string}
+                warehouse_code: {type: string}
+                warehouse_name: {type: string}
+      responses:
+        '204': {description: 货主仓已关联}
+        '409': {description: 现有档案与输入冲突或已停用}
+components:
+  securitySchemes:
+    staffSession:
+      type: apiKey
+      in: cookie
+      name: qinghe_session
+      description: 同域 Laravel 会话，Cookie 名由 SESSION_COOKIE 配置；写请求携带 X-XSRF-TOKEN。
+  schemas:
+    AccountForm:
+      type: object
+      required: [name, email, active, grants]
+      properties:
+        name: {type: string}
+        email: {type: string, format: email}
+        active: {type: boolean}
+        password: {type: string, minLength: 10, maxLength: 72}
+        access_revision: {type: integer, minimum: 1}
+        grants:
+          type: array
+          items:
+            type: object
+            required: [owner_id, warehouse_id, role]
+            properties:
+              owner_id: {type: integer}
+              warehouse_id: {type: integer}
+              role: {enum: [operator, supervisor, owner_viewer]}
+    Status:
+      type: object
+      required: [service, surface, status]
+      properties:
+        service: { const: qinghe-wms }
+        surface: { type: string }
+        status: { const: ok }
