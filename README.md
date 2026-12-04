@@ -1,6 +1,8 @@
 # 青禾 WMS
 
-Laravel 13 提供作业 API，Vue 3 + TypeScript 提供两个独立入口。后台在 `/admin/`，手持端在 `/pda/`，首页跳转到后台。两个入口都可检查内部 API 连接。一期先用仓库电脑接键盘模式扫码枪，在后台首页检查扫码及回车。PDA 作业排在电脑试点之后，进度见 [TODO](./TODO.md)。业务功能按[一期开发任务清单](./青禾WMS-一期开发任务与验收清单.md)继续接入。
+Laravel 13 提供作业 API，Vue 3 + TypeScript 提供两个独立入口。后台在 `/admin/`，手持端在 `/pda/`，首页跳转到后台。两个入口都可检查内部 API 连接。一期先用仓库电脑接键盘模式扫码枪，在后台首页检查扫码及回车。PDA 作业排在电脑试点之后，进度见 [TODO](./doc/TODO.md)。业务功能按[一期开发任务清单](./doc/青禾WMS-一期开发任务与验收清单.md)继续接入。
+
+项目方案、业务流程及开发清单见[项目文档目录](./doc/)。
 
 ## 本地运行
 
@@ -26,7 +28,7 @@ docker compose --env-file backend/.env up -d
 
 后台以 [Vue Vben Admin v5.7.0](https://github.com/vbenjs/vue-vben-admin/releases/tag/v5.7.0) 的官方 Ant Design Vue 应用 `apps/web-antd` 为基础。应用启动、登录布局、后台布局、标签页、表单适配、Pinia 和动态菜单均使用 Vben。登录使用 Laravel Sanctum 的同域会话，刷新时读取 `/api/v1/session` 恢复身份。工作台地址为 `/admin/#/workspace`，管理员管理账号和授权范围的地址为 `/admin/#/accounts` 和 `/admin/#/scopes`。
 
-新增后台页面放在 [业务页面目录](./frontend/apps/web-antd/src/views/wms/)，并在[业务路由](./frontend/apps/web-antd/src/router/routes/modules/wms.ts)登记菜单和所需角色。接口访问由 Laravel 校验。上游框架包在 `frontend/packages/`，构建配置在 `frontend/internal/`，保留[上游 MIT 许可证](./frontend/LICENSE)。PDA 在同一个 pnpm 工作区单独构建。
+新增后台页面放在 [业务页面目录](./frontend/apps/web-antd/src/views/wms)，并在[业务路由](./frontend/apps/web-antd/src/router/routes/modules/wms.ts)登记菜单和所需角色。接口访问由 Laravel 校验。上游框架包在 `frontend/packages/`，构建配置在 `frontend/internal/`，保留[上游 MIT 许可证](./frontend/LICENSE)。PDA 在同一个 pnpm 工作区单独构建。
 
 ## 后台账号及授权
 
@@ -58,7 +60,7 @@ docker compose --env-file backend/.env exec api php artisan wms:create-admin adm
 | `frontend/shared/` | 两端共用的作业接口连通性检查 |
 | [contracts/openapi.yaml](./contracts/openapi.yaml) | 当前可调用接口和返回结构 |
 
-连通性接口为公开只读探针，仅返回服务、入口和响应状态。Laravel 已配置 Sanctum 的 SPA 中间件，电脑后台使用同域 Cookie 会话及 CSRF 保护，支持系统管理员和按货主仓分配的岗位。上游机器凭证与库存作业随各业务模块接入。当前迁移包含用户、会话、缓存、队列及首批 WMS 业务表。基础设置、入库收货、上架、库存余额与流水的落库顺序见[数据库表设计](./青禾WMS-一期数据库表设计.md)。业务迁移和数据库验收用 PostgreSQL 17。
+连通性接口为公开只读探针，仅返回服务、入口和响应状态。Laravel 已配置 Sanctum 的 SPA 中间件，电脑后台使用同域 Cookie 会话及 CSRF 保护，支持系统管理员和按货主仓分配的岗位。上游机器凭证与库存作业随各业务模块接入。当前迁移包含用户、会话、缓存、队列及首批 WMS 业务表。基础设置、入库收货、上架、库存余额与流水的落库顺序见[数据库表设计](./doc/青禾WMS-一期数据库表设计.md)。业务迁移和数据库验收用 PostgreSQL 17。
 
 ## 验证
 
@@ -70,4 +72,4 @@ docker compose --env-file backend/.env exec api php artisan migrate:status
 
 在系统管理员登录后台或打开 PDA 首页后应看到“作业接口 · 已连接”。在仓库后台的“扫码枪检测”中连续输入同一条码两次并分别按回车，页面应显示“第 2 次扫码”。关闭页面后检测记录自动清空。
 
-架构与库存记账口径见[一期项目架构](./青禾WMS-一期项目架构设计.md)和[一期数据库表设计](./青禾WMS-一期数据库表设计.md)。
+架构与库存记账口径见[一期项目架构](./doc/青禾WMS-一期项目架构设计.md)和[一期数据库表设计](./doc/青禾WMS-一期数据库表设计.md)。
